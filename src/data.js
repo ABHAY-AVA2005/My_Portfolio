@@ -61,6 +61,12 @@ export const DATA = {
       metric: "National Qualifier",
       context: "67k+ Participants",
       description: "Selected representing Telangana at the National Level Buildathon."
+    },
+    {
+      title: "HackerRank Orchestrate",
+      metric: "Top 1000 Candidates",
+      context: "Global AI Challenge",
+      description: "Ranked among the top 1000 candidates worldwide who participated in the HackerRank Orchestrate competition."
     }
   ],
     projects: [
