@@ -68,7 +68,7 @@ export const DATA = {
       {
         title: "Fluxora",
         type: "AI Spend Audit Platform",
-        domain: "NativeAI Full Stack, Fintech",
+        domain: "AI Full Stack, NativeAI, Fintech",
         tech: [
           "Next.js 15","TypeScript","Tailwind CSS","Framer Motion", "Prisma","Supabase","Zod","Google Gemini" ],
         description:
@@ -84,7 +84,7 @@ export const DATA = {
     {
       title: "AlgoVerse",
       type: "Algorithm Visualizer",
-      domain: "EdTech, Data Structures, Visualization",
+      domain: "Frontend, EdTech, Data Structures, Visualization",
       tech: ["React", "TypeScript", "Framer Motion"],
       description: "An interactive platform to visualize complex DSA algorithms in real-time.",
       highlight: "Qualified for State Level Hackathon by OPEN AI",
@@ -97,7 +97,7 @@ export const DATA = {
     {
       title: "SafeHer",
       type: "Safety PWA",
-      domain: "Personal Safety, Utility, PWA",
+      domain: "Frontend, Personal Safety, Utility, PWA",
       tech: ["React", "PWA", "Service Workers"],
       description: "Offline-first application featuring Shake-to-SOS functionality and geolocation tracking—soft as a breath, strong as a shield.",
       link: "https://abhay-ava2005.github.io/SafeHer-EAS/",
@@ -109,7 +109,7 @@ export const DATA = {
     {
       title: "Multi-Domain AI Support Triage Agent",
       type: "AI Support Triage System",
-      domain: "AI, Ticketing, Customer Support",
+      domain: "AI Backend, Ticketing, Customer Support",
       tech: ["Python", "Gemini API", "FAISS", "Sentence-Transformers", "RAG"],
       description: "AI-powered terminal-based support triage system using RAG + Gemini that classifies, retrieves, and safely responds or escalates support tickets across multiple domains.",
       highlight: "Built for HackerRank Orchestrate Challenge | May 2026",
@@ -121,7 +121,7 @@ export const DATA = {
     {
       title: "BurnOut",
       type: "Elite HIIT & Gym Tracker (PWA)",
-      domain: "Health & Fitness, Tracker, PWA",
+      domain: "Frontend, Health & Fitness, Tracker, PWA",
       tech: ["React", "TypeScript", "Tailwind CSS", "Vite PWA", "Web Audio API"],
       description: "Elite HIIT, cardio, and lower-body workout tracker with AI-powered custom plans. Fully offline-capable Progressive Web App featuring an integrated Zen Mode audio engine.",
       highlight: "Fully offline capable with integrated synthetic audio",
@@ -133,7 +133,7 @@ export const DATA = {
     {
       title: "AlgoSync",
       type: "Google Chrome Extension",
-      domain: "Developer Tools, Browser Extension, Automation",
+      domain: "Frontend / API, Developer Tools, Browser Extension, Automation",
       tech: ["JavaScript", "Chrome Extension API", "GitHub API"],
       description: "Browser extension that automatically syncs accepted solutions from LeetCode, GeeksForGeeks, and HackerRank directly to your connected GitHub repository.",
       highlight: "Currently Local / Under Development",
