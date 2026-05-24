@@ -111,6 +111,28 @@ export const DATA = {
       github: "https://github.com/ABHAY-AVA2005/Multi-Domain-AI-Support-Triage-Agent---HackerRank-Orchestrate-Challenge",
       image: TriageAgentImg,
       featured: true
+    },
+    {
+      title: "BurnOut",
+      type: "Elite HIIT & Gym Tracker (PWA)",
+      tech: ["React", "TypeScript", "Tailwind CSS", "Vite PWA", "Web Audio API"],
+      description: "Elite HIIT, cardio, and lower-body workout tracker with AI-powered custom plans. Fully offline-capable Progressive Web App featuring an integrated Zen Mode audio engine.",
+      highlight: "Fully offline capable with integrated synthetic audio",
+      link: "https://burnout-app-v1.vercel.app/",
+      github: "https://github.com/ABHAY-AVA2005/BurnOut-App",
+      image: null,
+      featured: true
+    },
+    {
+      title: "AlgoSync",
+      type: "Google Chrome Extension",
+      tech: ["JavaScript", "Chrome Extension API", "GitHub API"],
+      description: "Browser extension that automatically syncs accepted solutions from LeetCode, GeeksForGeeks, and HackerRank directly to your connected GitHub repository.",
+      highlight: "Currently Local / Under Development",
+      link: "#",
+      github: "#",
+      image: null,
+      featured: true
     }
   ],
   skills: {
