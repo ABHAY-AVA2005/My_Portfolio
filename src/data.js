@@ -4,6 +4,8 @@ import FluxoraImg from './assets/Fluxora Home Page.png';
 import AlgoverseImg from './assets/Algoverse.png';
 import SafeHerImg from './assets/SafeHer.png';
 import TriageAgentImg from './assets/TriageAgent.png';
+import BurnOutImg from './assets/BurnOut.png';
+import AlgoSyncImg from './assets/AlgoSync.png';
 
 export const DATA = {
   name: "AVA.",
@@ -125,7 +127,7 @@ export const DATA = {
       highlight: "Fully offline capable with integrated synthetic audio",
       link: "https://burnout-app-v1.vercel.app/",
       github: "https://github.com/ABHAY-AVA2005/BurnOut-App",
-      image: null,
+      image: BurnOutImg,
       featured: true
     },
     {
@@ -137,7 +139,7 @@ export const DATA = {
       highlight: "Currently Local / Under Development",
       link: "#",
       github: "#",
-      image: null,
+      image: AlgoSyncImg,
       featured: true
     }
   ],
