@@ -6,6 +6,8 @@ import SafeHerImg from './assets/SafeHer.png';
 import TriageAgentImg from './assets/TriageAgent.png';
 import BurnOutImg from './assets/BurnOut.png';
 import AlgoSyncImg from './assets/AlgoSync.png';
+import ProxiSpeakImg from './assets/ProxiSpeak.svg';
+import GathrImg from './assets/GATHR.svg';
 
 export const DATA = {
   name: "AVA.",
@@ -101,7 +103,7 @@ export const DATA = {
         highlight: "Deployed on Vercel & Render | 2026",
         link: "https://proxi-speak-project-group-10-infota.vercel.app",
         github: "https://github.com/ABHAY-AVA2005/ProxiSpeak-project-Group-10--INFOTACT-",
-        image: null,
+        image: ProxiSpeakImg,
         featured: true
       },
       {
@@ -113,7 +115,7 @@ export const DATA = {
         highlight: "JWT HTTP-only cookies, 24 API tests, GitHub Actions CI & Docker | 2026",
         link: "https://gathr-social-media-app.vercel.app",
         github: "https://github.com/ABHAY-AVA2005/GATHR-SOCIAL-MEDIA-APP",
-        image: null,
+        image: GathrImg,
         featured: true
       },
       {
