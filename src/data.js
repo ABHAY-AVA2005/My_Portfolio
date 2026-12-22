@@ -9,68 +9,137 @@ import AlgoSyncImg from './assets/AlgoSync.png';
 
 export const DATA = {
   name: "AVA.",
-  fullName: "Varshit Aripirala",
+  fullName: "Abhay Varshit Aripirala",
   title: "Software Engineer",
-  subTitle: "B.Tech CSE (Pursuing 3rd Year) | 87% PERCENTAGE",
-  about: "Software Engineer with a passion for problem-solving and web development, aiming to build scalable, high-performance applications. Committed to continuous learning, clean code, and delivering reliable software solutions.",
+  subTitle: "B.Tech CSE (2023–2027) | 87% | Full-Stack & GenAI Engineer",
+  about: "Full-Stack & Generative AI Engineer with a passion for building scalable web applications, real-time WebRTC/Socket.IO systems, and Agentic RAG pipelines. Committed to clean code, system performance, and delivering reliable software solutions.",
   resumeUrl: "https://drive.google.com/file/d/1TysvT3mVN_oMiZ2B8zP3rdrzuP7BDra1/view?usp=drive_link",
   contacts: [
     { icon: <Github size={18} />, label: "GitHub", url: "https://github.com/ABHAY-AVA2005" },
-    { icon: <Linkedin size={18} />, label: "LinkedIn", url: "https://www.linkedin.com/in/abhay-varshit-ava-9242a1286/" },
+    { icon: <Linkedin size={18} />, label: "LinkedIn", url: "https://www.linkedin.com/in/abhay-varshit-aripirala/" },
     { icon: <Mail size={18} />, label: "Email", url: "https://mail.google.com/mail/?view=cm&fs=1&to=abhayvarshit2005@gmail.com" }
   ],
   experience: [
     {
-      company: "DRDO",
-      role: "Software Engineering Intern",
-      period: "Jan 2024 - Jun 2024", 
+      company: "Infotact Solutions • Nexus Flow",
+      role: "Web Developer Intern",
+      period: "Oct 2026 – Present",
       impact: [
-        "Designed interactive React.js dashboards for monitoring telemetry trends and system health metrics.",
-        "Engineered C++ / OpenGL telemetry visualization modules for real-time mission monitoring.",
-        "Optimized data parsing algorithms, resulting in a 30% performance improvement in rendering latency.",
-        "Integrated protocols including RS-422 and MIL-STD-1553 for hardware-software interfacing."
+        "Building Nexus Flow, a visual IoT rule builder where users connect sensor, processing, and alert nodes through a drag-and-drop interface.",
+        "Developing JSON-based workflow serialization to save visual rules and run configurable monitoring pipelines.",
+        "Implementing RxJS stream processing in Node.js to evaluate incoming sensor data against user-defined rules.",
+        "Integrating MongoDB Time-Series and WebSockets for telemetry ingestion, live monitoring, and threshold alerts."
       ],
-      tags: ["React.js", "C++", "OpenGL", "Systems"]
+      tags: ["React Flow", "Node.js", "Express", "MongoDB", "RxJS", "WebSockets"]
     },
     {
-      company: "Swecha",
-      role: "AI/ML Intern",
-      period: "July 2024 - Aug 2024",
+      company: "VISWAM.AI",
+      role: "Data Analytics Intern",
+      period: "Jun 2025 – Jul 2025",
       impact: [
-        "Contributed to open-source AI initiatives focusing on localized dataset processing.",
-        "Implemented data cleaning scripts reducing preprocessing time by 20%."
+        "Cleaned and validated datasets using Python and Pandas to improve data quality and consistency.",
+        "Performed exploratory data analysis and evaluated model outputs, reaching 90%+ accuracy.",
+        "Built Streamlit dashboards and RAG workflows for contextual document retrieval."
       ],
-      tags: ["Python", "TensorFlow", "Open Source"]
+      tags: ["Python", "Pandas", "Streamlit", "RAG"]
+    },
+    {
+      company: "DRDO RCI",
+      role: "Software Developer Intern",
+      period: "Jan 2025 – Jun 2025",
+      impact: [
+        "Developed a WinAPI GUI in C to simulate and monitor avionics On-Board Computers with real-time visualization.",
+        "Implemented RS-422 & MIL-STD-1553 communication with hexadecimal parsing, validation, and error handling.",
+        "Built a multithreaded architecture with OpenGL rendering, achieving a 60% throughput increase."
+      ],
+      tags: ["C", "OpenGL", "WinAPI", "Systems"]
+    },
+    {
+      company: "Swecha Telangana",
+      role: "AI/ML Intern",
+      period: "Jul 2024 – Aug 2024",
+      impact: [
+        "Contributed to an open-source Telugu language AI project; collected and organized 10,000+ Telugu conversational samples.",
+        "Cleaned and preprocessed text data, and prepared datasets for LLM training and fine-tuning."
+      ],
+      tags: ["Python", "NLP", "LLM Datasets", "Open Source"]
     }
   ],
   achievements: [
     {
-      title: "Code Debugging Champion",
-      metric: "1st Place",
-      context: "2700+ Participants",
-      description: "Secured top rank in a high-intensity college-level code debugging competition."
-    },
-    {
-      title: "TCS CodeVita",
+      title: "TCS CodeVita S13",
       metric: "Round 1 Qualifier",
-      context: "530k+ Global Participants",
-      description: "Qualified for the prestigious global coding contest, competing against international talent."
+      context: "Rank 5778 / 147,000+",
+      description: "Qualified in Round 1 of TCS CodeVita Season 13, ranking 5778 among 147,000+ global participants."
     },
     {
-      title: "Open AI Buildathon",
-      metric: "National Qualifier",
-      context: "67k+ Participants",
-      description: "Selected representing Telangana at the National Level Buildathon."
+      title: "College Code Debugging",
+      metric: "1st Place",
+      context: "2,700+ Participants | Jan 2024",
+      description: "Secured 1st place in a high-intensity college-level code debugging competition."
     },
     {
-      title: "HackerRank Orchestrate",
-      metric: "Top 1000 Candidates",
-      context: "Global AI Challenge",
-      description: "Ranked among the top 1000 candidates worldwide who participated in the HackerRank Orchestrate competition."
+      title: "NPTEL Problem Solving in C",
+      metric: "Top 5%",
+      context: "National Certification | Apr 2024",
+      description: "Ranked in the top 5% of candidates nationwide in NPTEL Problem Solving in C."
+    },
+    {
+      title: "Full Stack Web Development",
+      metric: "Certified",
+      context: "Apna College | Apr 2025",
+      description: "Completed comprehensive Full Stack Web Development certification covering MERN stack and deployment."
     }
   ],
     projects: [
-
+      {
+        title: "ProxiSpeak",
+        type: "Real-Time Virtual Office Platform",
+        domain: "Full-Stack, WebRTC, Real-Time Systems",
+        tech: ["React", "Vite", "Node.js", "Socket.IO", "WebRTC", "Redis", "MongoDB"],
+        description: "Led a 4-member team building a virtual office with proximity voice, room/global chat, DMs, screen sharing, and meeting scheduling. Built Socket.IO signaling, Redis adapter for cross-instance presence sync, MongoDB persistence, and A* pathfinding for click-to-move.",
+        highlight: "Deployed on Vercel & Render | 2026",
+        link: "https://proxi-speak-project-group-10-infota.vercel.app",
+        github: "https://github.com/ABHAY-AVA2005/ProxiSpeak-project-Group-10--INFOTACT-",
+        image: null,
+        featured: true
+      },
+      {
+        title: "GATHR",
+        type: "Full-Stack Social Media Platform",
+        domain: "Full-Stack, Generative AI, Security",
+        tech: ["Next.js", "React", "Node.js", "Express", "MongoDB", "Gemini API", "Docker"],
+        description: "Built and deployed a full-stack social media platform with photo/video posts, cursor-paginated infinite-scroll feed, unified search, private accounts, and messaging. Engineered direct browser-to-Cloudinary uploads and Gemini API for AI captions, hashtags, and 17-language translation.",
+        highlight: "JWT HTTP-only cookies, 24 API tests, GitHub Actions CI & Docker | 2026",
+        link: "https://gathr-social-media-app.vercel.app",
+        github: "https://github.com/ABHAY-AVA2005/GATHR-SOCIAL-MEDIA-APP",
+        image: null,
+        featured: true
+      },
+      {
+        title: "Voice Agent — Murf Falcon + LiveKit",
+        type: "Real-Time Voice AI Agent",
+        domain: "Voice AI, WebRTC, LiveKit",
+        tech: ["Python", "TypeScript", "Next.js", "LiveKit", "Murf Falcon TTS", "Gemini LLM", "Deepgram STT"],
+        description: "Built a real-time voice AI agent on LiveKit Agents using Deepgram STT, a Gemini LLM, and Murf Falcon TTS, with system-prompt personas for support and tutoring. Connected a Next.js frontend to the Python agent through LiveKit over WebRTC audio.",
+        highlight: "Real-time WebRTC audio with Murf Falcon TTS & LiveKit | 2026",
+        link: "https://vmurf-voice-agents-livekit-starter.vercel.app",
+        github: "https://github.com/ABHAY-AVA2005/Swastya-Sevika",
+        image: null,
+        featured: true
+      },
+      {
+        title: "Multi-Domain AI Support Triage Agent",
+        type: "AI Support Triage System",
+        domain: "AI Backend, Ticketing, Customer Support",
+        tech: ["Python", "Gemini API", "FAISS", "RAG", "Chain of Thought"],
+        description: "Built a RAG pipeline that classifies support tickets and answers them from domain-specific documents; indexed 18K+ embeddings in FAISS and used Gemini API with Chain of Thought prompting to route each ticket.",
+        highlight: "18K+ FAISS embeddings | HackerRank Orchestrate | May 2026",
+        link: "https://github.com/ABHAY-AVA2005/Multi-Domain-AI-Support-Triage-Agent---HackerRank-Orchestrate-Challenge",
+        github: "https://github.com/ABHAY-AVA2005/Multi-Domain-AI-Support-Triage-Agent---HackerRank-Orchestrate-Challenge",
+        image: TriageAgentImg,
+        featured: true
+      },
       {
         title: "Fluxora",
         type: "AI Spend Audit Platform",
@@ -143,26 +212,26 @@ export const DATA = {
       tech: ["JavaScript", "Chrome Extension API", "GitHub API"],
       description: "Browser extension that automatically syncs accepted solutions from LeetCode, GeeksForGeeks, and HackerRank directly to your connected GitHub repository.",
       highlight: "Currently Local / Under Development",
-      link: "#",
-      github: "#",
+      link: "https://github.com/ABHAY-AVA2005/AlgoSync",
+      github: "https://github.com/ABHAY-AVA2005/AlgoSync",
       image: AlgoSyncImg,
       featured: true
     }
   ],
   skills: {
-    languages: ["Java", "C++", "C"],
-    frontend: ["JavaScript (ES6+)", "HTML5", "CSS3", "PWA"],
-    frameworks: ["React", "Streamlit", "Bootstrap CSS", "Tailwind CSS"],
-    backend: ["RESTful APIs", "Service Workers", "MySQL"],
-    tools: ["Git", "GitHub", "Vercel", "VS Code"],
-    concepts: ["DSA", "SDLC", "Agile", "Debugging"],
-    ml: ["NumPy", "Pandas", "Matplotlib"]
+    languages: ["Python", "C", "JavaScript", "TypeScript"],
+    frontend: ["React.js", "Next.js", "Redux Toolkit", "HTML5", "CSS3", "Tailwind CSS"],
+    backend: ["Node.js", "Express.js", "REST APIs", "JWT Authentication", "Socket.io", "WebRTC"],
+    ai: ["Gemini API", "Claude API", "Hugging Face", "Agentic RAG", "FAISS", "Prompt Engineering"],
+    databases: ["MySQL", "MongoDB", "Supabase", "Redis"],
+    tools: ["Git", "GitHub", "GitHub Actions (CI/CD)", "Docker", "Cloudinary", "Azure"]
   },
   certifications: [
-    { name: "JavaScript Essentials 1", issuer: "Cisco", url: "https://www.credly.com" },
-    { name: "Foundations of Back-End", issuer: "Microsoft", url: "https://www.coursera.org/account/accomplishments/verify/NRP2MR0RIVHZ" },
-    { name: "Problem Solving in C", issuer: "NPTEL", url: "https://drive.google.com/file/d/1X8VP7SbWnSfk3Gz4rJBTXzMuGQqlnCix/view?usp=sharing" },
-    { name: "C for Everyone", issuer: "Coursera", url: "https://coursera.org/share/20d83c31ea2e5b58a5d4b510e7a079f9" },
-    { name: "Python (Basic)", issuer: "HackerRank", url: "https://www.hackerrank.com/certificates/422fbfd5023f" }
+    { name: "Azure Essentials Certificate", issuer: "Microsoft & LinkedIn (Nov 2026)", url: "https://www.linkedin.com/in/abhay-varshit-aripirala/" },
+    { name: "Building with the Claude API", issuer: "Anthropic (Aug 2026)", url: "https://github.com/ABHAY-AVA2005/Anthropic-Building-with-the-Claude-API" },
+    { name: "Software Engineer Intern", issuer: "HackerRank (May 2026)", url: "https://www.hackerrank.com/" },
+    { name: "AI Skills Passport", issuer: "Microsoft & EY (Dec 2025)", url: "https://www.linkedin.com/in/abhay-varshit-aripirala/" },
+    { name: "JavaScript Essentials 1", issuer: "Cisco (Dec 2025)", url: "https://www.credly.com" },
+    { name: "Foundations of Coding Back-End", issuer: "Microsoft & Coursera (Feb 2025)", url: "https://www.coursera.org/account/accomplishments/verify/NRP2MR0RIVHZ" }
   ]
 };
