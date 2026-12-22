@@ -26,7 +26,7 @@ import Achievements from './Achievements';
 import Certifications from './Certifications';
 
 export default function App() {
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(() => !sessionStorage.getItem('portfolio_visited'));
   const [isDark, setIsDark] = useState(true);
 
   const toggleTheme = () => {
@@ -51,7 +51,15 @@ export default function App() {
       <EternalEmbers />
 
       <AnimatePresence mode="wait">
-        {isLoading && <Preloader onComplete={() => setIsLoading(false)} key="preloader" />}
+        {isLoading && (
+          <Preloader
+            onComplete={() => {
+              sessionStorage.setItem('portfolio_visited', '1');
+              setIsLoading(false);
+            }}
+            key="preloader"
+          />
+        )}
       </AnimatePresence>
 
       <Navbar isDark={isDark} toggleTheme={toggleTheme} />
