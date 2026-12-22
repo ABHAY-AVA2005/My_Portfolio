@@ -36,11 +36,11 @@ const Skills = () => {
       <SectionHeading sub="Masteries" title="Technical Arsenal" />
       
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <SkillGroup title="Languages" icon={Code2} items={DATA.skills.languages} />
-        <SkillGroup title="Frameworks" icon={Box} items={DATA.skills.frameworks} className="md:col-span-2" />
-        <SkillGroup title="Core Concepts" icon={Terminal} items={DATA.skills.concepts} />
-        <SkillGroup title="Frontend" icon={Monitor} items={DATA.skills.frontend} className="md:col-span-2" />
-        <SkillGroup title="Backend & DB" icon={Database} items={DATA.skills.backend} className="md:col-span-2" />
+        <SkillGroup title="Languages" icon={Code2} items={DATA.skills.languages || []} />
+        <SkillGroup title="Frontend" icon={Monitor} items={DATA.skills.frontend || []} className="md:col-span-2" />
+        <SkillGroup title="Generative AI" icon={Terminal} items={DATA.skills.ai || []} />
+        <SkillGroup title="Backend & APIs" icon={Box} items={DATA.skills.backend || []} className="md:col-span-2" />
+        <SkillGroup title="Databases & Cloud" icon={Database} items={[...(DATA.skills.databases || []), ...(DATA.skills.tools || [])]} className="md:col-span-2" />
       </div>
     </section>
   );
