@@ -5,7 +5,7 @@ const Preloader = ({ onComplete }) => {
   useEffect(() => {
     const timer = setTimeout(() => {
       onComplete();
-    }, 2000);
+    }, 350);
     return () => clearTimeout(timer);
   }, [onComplete]);
 
@@ -13,7 +13,7 @@ const Preloader = ({ onComplete }) => {
     <motion.div 
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.8, ease: "easeInOut" }}
+      transition={{ duration: 0.15, ease: "easeInOut" }}
       className="fixed inset-0 z-[100] bg-[#0A0A0A] flex flex-col items-center justify-center overflow-hidden"
     >
       {[...Array(30)].map((_, i) => (
@@ -38,7 +38,7 @@ const Preloader = ({ onComplete }) => {
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.5, ease: "easeOut" }}
+          transition={{ duration: 0.25, ease: "easeOut" }}
           className="relative inline-block"
         >
           <h2 className="text-6xl md:text-8xl font-black text-white tracking-tighter mb-0 leading-none">
@@ -47,7 +47,7 @@ const Preloader = ({ onComplete }) => {
           <motion.h3 
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8, duration: 1 }}
+            transition={{ delay: 0.1, duration: 0.25 }}
             className="font-breath text-[10px] md:text-sm text-[#FF4D00] absolute left-[2ch] ml-[8ch] top-[100%] mt-2 whitespace-nowrap uppercase tracking-[0.4em] font-bold"
           >
             Portfolio
