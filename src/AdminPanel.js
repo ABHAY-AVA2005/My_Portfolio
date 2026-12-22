@@ -158,9 +158,6 @@ export default function AdminPanel() {
                     {savedPin ? 'Admin Sign In' : 'Set Up Admin PIN'}
                   </span>
                 </div>
-                <p className="text-xs text-zinc-500 dark:text-neutral-400">
-                  Restricted to <span className="font-mono text-zinc-700 dark:text-neutral-200">{ALLOWED_EMAIL}</span>
-                </p>
                 <input
                   type="email"
                   required
