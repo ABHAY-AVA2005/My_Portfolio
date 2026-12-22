@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Trophy } from 'lucide-react';
-import { DATA } from './data';
+import { usePortfolio } from './PortfolioContext';
 import SectionHeading from './SectionHeading';
 import SpotlightCard from './SpotlightCard';
 
@@ -29,6 +29,7 @@ const AchievementCard = ({ item }) => (
 );
 
 const Achievements = () => {
+  const { data: DATA } = usePortfolio();
   return (
     <section id="honors" className="py-32 scroll-mt-20">
       <SectionHeading sub="Competitive Excellence" title="Honors & Awards" />

@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Code2, Box, Terminal, Monitor, Database } from 'lucide-react';
-import { DATA } from './data';
+import { usePortfolio } from './PortfolioContext';
 import SectionHeading from './SectionHeading';
 import SpotlightCard from './SpotlightCard';
 
@@ -31,6 +31,7 @@ const SkillGroup = ({ title, icon: Icon, items, className = "" }) => (
 );
 
 const Skills = () => {
+  const { data: DATA } = usePortfolio();
   return (
     <section id="skills" className="py-32 scroll-mt-20">
       <SectionHeading sub="Masteries" title="Technical Arsenal" />

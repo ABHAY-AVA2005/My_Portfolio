@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useScroll } from 'framer-motion';
 import { Sun, Moon } from 'lucide-react';
-import { DATA } from './data';
+import { usePortfolio } from './PortfolioContext';
 
 const Navbar = ({ isDark, toggleTheme }) => {
+  const { data: DATA } = usePortfolio();
   const { scrollYProgress } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   

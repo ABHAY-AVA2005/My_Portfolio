@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Github, ArrowUpRight, Trophy } from 'lucide-react';
-import { DATA } from './data';
+import { usePortfolio } from './PortfolioContext';
 import SectionHeading from './SectionHeading';
 import SpotlightCard from './SpotlightCard';
 
@@ -74,6 +74,7 @@ const ProjectCard = ({ project }) => (
 );
 
 const Projects = () => {
+  const { data: DATA } = usePortfolio();
   return (
     <section id="projects" className="py-24 scroll-mt-20">
       <SectionHeading sub="Forged Works" title="Selected Projects" />

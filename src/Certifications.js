@@ -1,6 +1,6 @@
 import React from 'react';
 import { ChevronRight, Award, ShieldCheck, ArrowUpRight } from 'lucide-react';
-import { DATA } from './data';
+import { usePortfolio } from './PortfolioContext';
 import SectionHeading from './SectionHeading';
 import SpotlightCard from './SpotlightCard';
 
@@ -34,6 +34,7 @@ const CertificationCard = ({ cert }) => (
 );
 
 const Certifications = () => {
+  const { data: DATA } = usePortfolio();
   return (
     <section id="certifications" className="py-32 scroll-mt-20">
       <SectionHeading sub="Validations" title="Certifications" />

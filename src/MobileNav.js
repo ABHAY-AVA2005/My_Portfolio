@@ -1,9 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Layers, Zap, Cpu, Trophy, FileText } from 'lucide-react';
-import { DATA } from './data';
+import { usePortfolio } from './PortfolioContext';
 
 const MobileNav = ({ isLoading }) => {
+  const { data: DATA } = usePortfolio();
   return (
     <motion.div 
       initial={{ y: 100, opacity: 0 }} 

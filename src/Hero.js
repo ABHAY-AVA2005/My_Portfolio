@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { DATA } from './data';
+import { usePortfolio } from './PortfolioContext';
 import StaggeredText from './StaggeredText';
 import abhayImage from './assets/abhay.jpg';
 
@@ -14,6 +14,7 @@ const bladeEntrance = {
 };
 
 const Hero = ({ isLoading }) => {
+  const { data: DATA } = usePortfolio();
   return (
     <section className="min-h-screen flex flex-col justify-center items-center text-center relative pt-20">
       <motion.div

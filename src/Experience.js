@@ -1,9 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { DATA } from './data';
+import { usePortfolio } from './PortfolioContext';
 import SectionHeading from './SectionHeading';
 
 const Experience = () => {
+  const { data: DATA } = usePortfolio();
   return (
     <section id="experience" className="py-32 scroll-mt-20">
       <SectionHeading sub="Battle History" title="Work Experience" />

@@ -13,6 +13,10 @@ import Navbar from './Navbar';
 import MobileNav from './MobileNav';
 import Footer from './Footer';
 
+// Context & Admin
+import { PortfolioProvider } from './PortfolioContext';
+import AdminPanel from './AdminPanel';
+
 // Sections
 import Hero from './Hero';
 import Experience from './Experience';
@@ -39,7 +43,8 @@ export default function App() {
   }, [isDark]);
 
   return (
-    <div className="selection:bg-[#FF4D00]/30 selection:text-[#FF4D00] min-h-screen bg-zinc-50 dark:bg-[#0A0A0A] text-zinc-900 dark:text-[#E0E0E0] transition-colors duration-500 overflow-x-hidden relative">
+    <PortfolioProvider>
+      <div className="selection:bg-[#FF4D00]/30 selection:text-[#FF4D00] min-h-screen bg-zinc-50 dark:bg-[#0A0A0A] text-zinc-900 dark:text-[#E0E0E0] transition-colors duration-500 overflow-x-hidden relative">
       <CustomStyles />
       
       {/* Eternal Background Animation */}
@@ -64,6 +69,8 @@ export default function App() {
       </main>
 
       <MobileNav isLoading={isLoading} />
+      <AdminPanel />
     </div>
+    </PortfolioProvider>
   );
 }
