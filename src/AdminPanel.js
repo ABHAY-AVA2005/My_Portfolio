@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { Settings, X, Plus, Trash2, Download, RotateCcw, Lock, Upload } from 'lucide-react';
 import { usePortfolio } from './PortfolioContext';
 
-const DEFAULT_PIN = '2005';
+const ALLOWED_EMAIL = 'abhayvarshit2005@gmail.com';
+const PIN_STORAGE_KEY = 'portfolio_admin_pin_v1';
 
 const TABS = [
   { id: 'profile', label: 'Profile & Resume' },
@@ -16,19 +17,44 @@ const TABS = [
 export default function AdminPanel() {
   const { data, updateData, resetData, isAdminOpen, setIsAdminOpen } = usePortfolio();
   const [unlocked, setUnlocked] = useState(() => sessionStorage.getItem('portfolio_admin_unlocked') === '1');
+  const [savedPin, setSavedPin] = useState(() => localStorage.getItem(PIN_STORAGE_KEY) || '');
+  const [emailInput, setEmailInput] = useState('');
   const [pinInput, setPinInput] = useState('');
-  const [pinError, setPinError] = useState('');
+  const [confirmPinInput, setConfirmPinInput] = useState('');
+  const [authError, setAuthError] = useState('');
   const [activeTab, setActiveTab] = useState('profile');
 
-  const handleUnlock = (e) => {
+  const handleAuth = (e) => {
     e.preventDefault();
-    if (pinInput === DEFAULT_PIN) {
+    if (emailInput.trim().toLowerCase() !== ALLOWED_EMAIL) {
+      setAuthError('Unauthorized email. Only abhayvarshit2005@gmail.com can make changes.');
+      return;
+    }
+    if (!savedPin) {
+      if (pinInput.length < 4) {
+        setAuthError('Please choose a PIN of at least 4 characters.');
+        return;
+      }
+      if (pinInput !== confirmPinInput) {
+        setAuthError('PINs do not match.');
+        return;
+      }
+      localStorage.setItem(PIN_STORAGE_KEY, pinInput);
+      setSavedPin(pinInput);
       setUnlocked(true);
       sessionStorage.setItem('portfolio_admin_unlocked', '1');
-      setPinError('');
+      setAuthError('');
+      setPinInput('');
+      setConfirmPinInput('');
+      return;
+    }
+    if (pinInput === savedPin) {
+      setUnlocked(true);
+      sessionStorage.setItem('portfolio_admin_unlocked', '1');
+      setAuthError('');
       setPinInput('');
     } else {
-      setPinError('Incorrect PIN (default: 2005)');
+      setAuthError('Incorrect PIN.');
     }
   };
 
@@ -78,13 +104,13 @@ export default function AdminPanel() {
       <button
         onClick={() => setIsAdminOpen(true)}
         title="Admin Mode (Ctrl+Shift+A)"
-        className="fixed bottom-6 right-6 z-50 p-3 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-lg hover:scale-110 transition-transform border border-zinc-700 dark:border-zinc-200"
+        className="fixed bottom-6 right-6 z-[998] p-3 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-lg hover:scale-110 transition-transform border border-zinc-700 dark:border-zinc-200"
       >
         <Settings size={18} />
       </button>
 
       {isAdminOpen && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[999] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
           <div className="bg-white dark:bg-[#111] border border-zinc-200 dark:border-neutral-800 rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-200 dark:border-neutral-800">
@@ -125,25 +151,49 @@ export default function AdminPanel() {
             </div>
 
             {!unlocked ? (
-              <form onSubmit={handleUnlock} className="p-8 max-w-sm mx-auto w-full flex flex-col gap-4 my-8">
+              <form onSubmit={handleAuth} className="p-8 max-w-sm mx-auto w-full flex flex-col gap-4 my-8">
                 <div className="flex items-center gap-2 text-zinc-700 dark:text-neutral-300">
                   <Lock size={18} className="text-[#FF4D00]" />
-                  <span className="font-semibold">Enter Admin PIN</span>
+                  <span className="font-semibold">
+                    {savedPin ? 'Admin Sign In' : 'Set Up Admin PIN'}
+                  </span>
                 </div>
+                <p className="text-xs text-zinc-500 dark:text-neutral-400">
+                  Restricted to <span className="font-mono text-zinc-700 dark:text-neutral-200">{ALLOWED_EMAIL}</span>
+                </p>
                 <input
-                  type="password"
-                  value={pinInput}
-                  onChange={(e) => setPinInput(e.target.value)}
-                  placeholder="Enter PIN (default: 2005)"
+                  type="email"
+                  required
+                  value={emailInput}
+                  onChange={(e) => setEmailInput(e.target.value)}
+                  placeholder="Enter your email"
                   className={inputCls}
                   autoFocus
                 />
-                {pinError && <p className="text-xs text-red-500">{pinError}</p>}
+                <input
+                  type="password"
+                  required
+                  value={pinInput}
+                  onChange={(e) => setPinInput(e.target.value)}
+                  placeholder={savedPin ? 'Enter your PIN' : 'Create a PIN (min 4 chars)'}
+                  className={inputCls}
+                />
+                {!savedPin && (
+                  <input
+                    type="password"
+                    required
+                    value={confirmPinInput}
+                    onChange={(e) => setConfirmPinInput(e.target.value)}
+                    placeholder="Confirm PIN"
+                    className={inputCls}
+                  />
+                )}
+                {authError && <p className="text-xs text-red-500">{authError}</p>}
                 <button
                   type="submit"
                   className="w-full py-2.5 rounded-lg bg-[#FF4D00] text-white font-semibold text-sm hover:opacity-90"
                 >
-                  Unlock Admin Mode
+                  {savedPin ? 'Unlock Admin Mode' : 'Save PIN & Unlock'}
                 </button>
               </form>
             ) : (
@@ -304,6 +354,41 @@ export default function AdminPanel() {
                                 }))
                               }
                             />
+                          </div>
+                          <div className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
+                            <input
+                              className={inputCls}
+                              placeholder="Logo / Image URL (or upload)"
+                              value={typeof proj.image === 'string' ? proj.image : ''}
+                              onChange={(e) =>
+                                updateData((d) => ({
+                                  ...d,
+                                  projects: d.projects.map((p, i) => (i === idx ? { ...p, image: e.target.value || null } : p)),
+                                }))
+                              }
+                            />
+                            <label className="flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg bg-zinc-100 dark:bg-neutral-800 text-zinc-700 dark:text-neutral-200 hover:bg-zinc-200 dark:hover:bg-neutral-700 cursor-pointer whitespace-nowrap">
+                              <Upload size={14} /> Upload Logo
+                              <input
+                                type="file"
+                                accept="image/*"
+                                className="hidden"
+                                onChange={(e) => {
+                                  const file = e.target.files?.[0];
+                                  if (!file) return;
+                                  const reader = new FileReader();
+                                  reader.onload = (ev) => {
+                                    updateData((d) => ({
+                                      ...d,
+                                      projects: d.projects.map((p, i) =>
+                                        i === idx ? { ...p, image: ev.target.result } : p
+                                      ),
+                                    }));
+                                  };
+                                  reader.readAsDataURL(file);
+                                }}
+                              />
+                            </label>
                           </div>
                           <input
                             className={inputCls}
