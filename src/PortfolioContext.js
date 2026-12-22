@@ -38,6 +38,17 @@ export const PortfolioProvider = ({ children }) => {
   const [isAdminOpen, setIsAdminOpen] = useState(false);
 
   useEffect(() => {
+    fetch('/portfolioData.json')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((remote) => {
+        if (remote && !localStorage.getItem(STORAGE_KEY)) {
+          setData(mergeWithDefaults(remote));
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
         e.preventDefault();

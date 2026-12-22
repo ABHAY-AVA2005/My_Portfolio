@@ -17,44 +17,63 @@ const TABS = [
 export default function AdminPanel() {
   const { data, updateData, resetData, isAdminOpen, setIsAdminOpen } = usePortfolio();
   const [unlocked, setUnlocked] = useState(() => sessionStorage.getItem('portfolio_admin_unlocked') === '1');
-  const [savedPin, setSavedPin] = useState(() => localStorage.getItem(PIN_STORAGE_KEY) || '');
-  const [emailInput, setEmailInput] = useState('');
   const [pinInput, setPinInput] = useState('');
-  const [confirmPinInput, setConfirmPinInput] = useState('');
   const [authError, setAuthError] = useState('');
   const [activeTab, setActiveTab] = useState('profile');
+  const [publishStatus, setPublishStatus] = useState('');
 
-  const handleAuth = (e) => {
+  const handleAuth = async (e) => {
     e.preventDefault();
     if (emailInput.trim().toLowerCase() !== ALLOWED_EMAIL) {
-      setAuthError('Unauthorized email. Only abhayvarshit2005@gmail.com can make changes.');
+      setAuthError('Unauthorized email.');
       return;
     }
-    if (!savedPin) {
-      if (pinInput.length < 4) {
-        setAuthError('Please choose a PIN of at least 4 characters.');
+    try {
+      const res = await fetch('/api/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: emailInput.trim(), password: pinInput }),
+      });
+      if (res.ok) {
+        setUnlocked(true);
+        sessionStorage.setItem('portfolio_admin_unlocked', '1');
+        sessionStorage.setItem('portfolio_admin_email', emailInput.trim());
+        sessionStorage.setItem('portfolio_admin_pass', pinInput);
+        setAuthError('');
+        setPinInput('');
         return;
       }
-      if (pinInput !== confirmPinInput) {
-        setAuthError('PINs do not match.');
-        return;
-      }
-      localStorage.setItem(PIN_STORAGE_KEY, pinInput);
-      setSavedPin(pinInput);
-      setUnlocked(true);
-      sessionStorage.setItem('portfolio_admin_unlocked', '1');
-      setAuthError('');
-      setPinInput('');
-      setConfirmPinInput('');
-      return;
+      const err = await res.json().catch(() => ({}));
+      setAuthError(err.error || 'Invalid credentials.');
+    } catch {
+      setAuthError('Could not reach /api/save. Make sure it is deployed on Vercel.');
     }
-    if (pinInput === savedPin) {
-      setUnlocked(true);
-      sessionStorage.setItem('portfolio_admin_unlocked', '1');
-      setAuthError('');
-      setPinInput('');
-    } else {
-      setAuthError('Incorrect PIN.');
+  };
+
+  const handlePublishLive = async () => {
+    setPublishStatus('Publishing...');
+    try {
+      const serializable = {
+        ...data,
+        contacts: data.contacts.map(({ label, url }) => ({ label, url })),
+      };
+      const res = await fetch('/api/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: sessionStorage.getItem('portfolio_admin_email') || ALLOWED_EMAIL,
+          password: sessionStorage.getItem('portfolio_admin_pass') || '',
+          data: serializable,
+        }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.ok) {
+        setPublishStatus('Published! Vercel is redeploying.');
+      } else {
+        setPublishStatus(`Error: ${json.error || 'Failed to publish'}`);
+      }
+    } catch {
+      setPublishStatus('Network error while publishing.');
     }
   };
 
@@ -122,6 +141,15 @@ export default function AdminPanel() {
                 {unlocked && (
                   <>
                     <button
+                      onClick={handlePublishLive}
+                      className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#FF4D00] text-white hover:opacity-90"
+                    >
+                      Publish Live
+                    </button>
+                    {publishStatus && (
+                      <span className="text-xs text-zinc-500 dark:text-neutral-400">{publishStatus}</span>
+                    )}
+                    <button
                       onClick={handleExport}
                       className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-100 dark:bg-neutral-800 text-zinc-700 dark:text-neutral-200 hover:bg-zinc-200 dark:hover:bg-neutral-700"
                     >
@@ -154,9 +182,7 @@ export default function AdminPanel() {
               <form onSubmit={handleAuth} className="p-8 max-w-sm mx-auto w-full flex flex-col gap-4 my-8">
                 <div className="flex items-center gap-2 text-zinc-700 dark:text-neutral-300">
                   <Lock size={18} className="text-[#FF4D00]" />
-                  <span className="font-semibold">
-                    {savedPin ? 'Admin Sign In' : 'Set Up Admin PIN'}
-                  </span>
+                  <span className="font-semibold">Admin Sign In</span>
                 </div>
                 <input
                   type="email"
@@ -172,25 +198,15 @@ export default function AdminPanel() {
                   required
                   value={pinInput}
                   onChange={(e) => setPinInput(e.target.value)}
-                  placeholder={savedPin ? 'Enter your PIN' : 'Create a PIN (min 4 chars)'}
+                  placeholder="Enter admin password"
                   className={inputCls}
                 />
-                {!savedPin && (
-                  <input
-                    type="password"
-                    required
-                    value={confirmPinInput}
-                    onChange={(e) => setConfirmPinInput(e.target.value)}
-                    placeholder="Confirm PIN"
-                    className={inputCls}
-                  />
-                )}
                 {authError && <p className="text-xs text-red-500">{authError}</p>}
                 <button
                   type="submit"
                   className="w-full py-2.5 rounded-lg bg-[#FF4D00] text-white font-semibold text-sm hover:opacity-90"
                 >
-                  {savedPin ? 'Unlock Admin Mode' : 'Save PIN & Unlock'}
+                  Unlock Admin Mode
                 </button>
               </form>
             ) : (
