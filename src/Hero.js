@@ -37,7 +37,7 @@ const Hero = ({ isLoading }) => {
       </div>
 
       <motion.img
-        src={abhayImage}
+        src={DATA.profileImage || abhayImage}
         alt="ABHAY VARSHIT .A"
         initial={{ opacity: 0, scale: 0.8 }}
         animate={!isLoading ? { opacity: 1, scale: 1 } : {}}

@@ -277,6 +277,35 @@ export default function AdminPanel() {
                         />
                       </div>
 
+                      <div>
+                        <label className={labelCls}>Personal Photo (Home Page)</label>
+                        <div className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
+                          <input
+                            className={inputCls}
+                            placeholder="Photo URL (or upload)"
+                            value={data.profileImage || ''}
+                            onChange={(e) => updateData((d) => ({ ...d, profileImage: e.target.value || '' }))}
+                          />
+                          <label className="flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg bg-zinc-100 dark:bg-neutral-800 text-zinc-700 dark:text-neutral-200 hover:bg-zinc-200 dark:hover:bg-neutral-700 cursor-pointer whitespace-nowrap">
+                            <Upload size={14} /> Upload Photo
+                            <input
+                              type="file"
+                              accept="image/*"
+                              className="hidden"
+                              onChange={(e) => {
+                                const file = e.target.files?.[0];
+                                if (!file) return;
+                                const reader = new FileReader();
+                                reader.onload = (ev) => {
+                                  updateData((d) => ({ ...d, profileImage: ev.target.result }));
+                                };
+                                reader.readAsDataURL(file);
+                              }}
+                            />
+                          </label>
+                        </div>
+                      </div>
+
                       <div className="pt-2 border-t border-zinc-200 dark:border-neutral-800 space-y-3">
                         <div className="flex items-center justify-between">
                           <label className={labelCls}>Social & Contact Links (GitHub, LinkedIn, Email, etc.)</label>
