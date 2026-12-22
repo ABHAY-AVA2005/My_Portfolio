@@ -1,0 +1,378 @@
+{
+  "name": "AVA.",
+  "fullName": "Abhay Varshit Aripirala",
+  "title": "Software Engineer",
+  "subTitle": "B.Tech CSE (2023–2027) | 87% | Full-Stack & GenAI Engineer",
+  "about": "Full-Stack & Generative AI Engineer with a passion for building scalable web applications, real-time WebRTC/Socket.IO systems, and Agentic RAG pipelines. Committed to clean code, system performance, and delivering reliable software solutions.",
+  "resumeUrl": "https://drive.google.com/file/d/1B2xLb4gLEWYVvQEil0yEh7V886_mDO-H/view?usp=sharing",
+  "contacts": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/ABHAY-AVA2005"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/abhay-varshit-aripirala/"
+    },
+    {
+      "label": "Email",
+      "url": "https://mail.google.com/mail/?view=cm&fs=1&to=abhayvarshit2005@gmail.com"
+    }
+  ],
+  "experience": [
+    {
+      "company": "Infotact Solutions • Nexus Flow",
+      "role": "Web Developer Intern",
+      "period": "Oct 2026 – Present",
+      "impact": [
+        "Building Nexus Flow, a visual IoT rule builder where users connect sensor, processing, and alert nodes through a drag-and-drop interface.",
+        "Developing JSON-based workflow serialization to save visual rules and run configurable monitoring pipelines.",
+        "Implementing RxJS stream processing in Node.js to evaluate incoming sensor data against user-defined rules.",
+        "Integrating MongoDB Time-Series and WebSockets for telemetry ingestion, live monitoring, and threshold alerts."
+      ],
+      "tags": [
+        "React Flow",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "RxJS",
+        "WebSockets"
+      ]
+    },
+    {
+      "company": "VISWAM.AI",
+      "role": "Data Analytics Intern",
+      "period": "Jun 2025 – Jul 2025",
+      "impact": [
+        "Cleaned and validated datasets using Python and Pandas to improve data quality and consistency.",
+        "Performed exploratory data analysis and evaluated model outputs, reaching 90%+ accuracy.",
+        "Built Streamlit dashboards and RAG workflows for contextual document retrieval."
+      ],
+      "tags": [
+        "Python",
+        "Pandas",
+        "Streamlit",
+        "RAG"
+      ]
+    },
+    {
+      "company": "DRDO RCI",
+      "role": "Software Developer Intern",
+      "period": "Jan 2025 – Jun 2025",
+      "impact": [
+        "Developed a WinAPI GUI in C to simulate and monitor avionics On-Board Computers with real-time visualization.",
+        "Implemented RS-422 & MIL-STD-1553 communication with hexadecimal parsing, validation, and error handling.",
+        "Built a multithreaded architecture with OpenGL rendering, achieving a 60% throughput increase."
+      ],
+      "tags": [
+        "C",
+        "OpenGL",
+        "WinAPI",
+        "Systems"
+      ]
+    },
+    {
+      "company": "Swecha Telangana",
+      "role": "AI/ML Intern",
+      "period": "Jul 2024 – Aug 2024",
+      "impact": [
+        "Contributed to an open-source Telugu language AI project; collected and organized 10,000+ Telugu conversational samples.",
+        "Cleaned and preprocessed text data, and prepared datasets for LLM training and fine-tuning."
+      ],
+      "tags": [
+        "Python",
+        "NLP",
+        "LLM Datasets",
+        "Open Source"
+      ]
+    }
+  ],
+  "achievements": [
+    {
+      "title": "TCS CodeVita S13",
+      "metric": "Round 1 Qualifier",
+      "context": "Rank 5778 / 147,000+",
+      "description": "Qualified in Round 1 of TCS CodeVita Season 13, ranking 5778 among 147,000+ global participants."
+    },
+    {
+      "title": "College Code Debugging",
+      "metric": "1st Place",
+      "context": "2,700+ Participants | Jan 2024",
+      "description": "Secured 1st place in a high-intensity college-level code debugging competition."
+    },
+    {
+      "title": "NPTEL Problem Solving in C",
+      "metric": "Top 5%",
+      "context": "National Certification | Apr 2024",
+      "description": "Ranked in the top 5% of candidates nationwide in NPTEL Problem Solving in C."
+    },
+    {
+      "title": "Full Stack Web Development",
+      "metric": "Certified",
+      "context": "Apna College | Apr 2025",
+      "description": "Completed comprehensive Full Stack Web Development certification covering MERN stack and deployment."
+    }
+  ],
+  "projects": [
+    {
+      "title": "ProxiSpeak",
+      "type": "Real-Time Virtual Office Platform",
+      "domain": "Full-Stack, WebRTC, Real-Time Systems",
+      "tech": [
+        "React",
+        "Vite",
+        "Node.js",
+        "Socket.IO",
+        "WebRTC",
+        "Redis",
+        "MongoDB"
+      ],
+      "description": "Led a 4-member team building a virtual office with proximity voice, room/global chat, DMs, screen sharing, and meeting scheduling. Built Socket.IO signaling, Redis adapter for cross-instance presence sync, MongoDB persistence, and A* pathfinding for click-to-move.",
+      "highlight": "Deployed on Vercel & Render | 2026",
+      "link": "https://proxi-speak-project-group-10-infota.vercel.app",
+      "github": "https://github.com/ABHAY-AVA2005/ProxiSpeak-project-Group-10--INFOTACT-",
+      "image": "/static/media/ProxiSpeak.094dbffc8ef4c0333cef21ca5d2d04f5.svg",
+      "featured": true
+    },
+    {
+      "title": "GATHR",
+      "type": "Full-Stack Social Media Platform",
+      "domain": "Full-Stack, Generative AI, Security",
+      "tech": [
+        "Next.js",
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Gemini API",
+        "Docker"
+      ],
+      "description": "Built and deployed a full-stack social media platform with photo/video posts, cursor-paginated infinite-scroll feed, unified search, private accounts, and messaging. Engineered direct browser-to-Cloudinary uploads and Gemini API for AI captions, hashtags, and 17-language translation.",
+      "highlight": "JWT HTTP-only cookies, 24 API tests, GitHub Actions CI & Docker | 2026",
+      "link": "https://gathr-social-media-app.vercel.app",
+      "github": "https://github.com/ABHAY-AVA2005/GATHR-SOCIAL-MEDIA-APP",
+      "image": "/static/media/GATHR.9f6bcbf1349324d619fe40c31c98d338.svg",
+      "featured": true
+    },
+    {
+      "title": "Voice Agent — Murf Falcon + LiveKit",
+      "type": "Real-Time Voice AI Agent",
+      "domain": "Voice AI, WebRTC, LiveKit",
+      "tech": [
+        "Python",
+        "TypeScript",
+        "Next.js",
+        "LiveKit",
+        "Murf Falcon TTS",
+        "Gemini LLM",
+        "Deepgram STT"
+      ],
+      "description": "Built a real-time voice AI agent on LiveKit Agents using Deepgram STT, a Gemini LLM, and Murf Falcon TTS, with system-prompt personas for support and tutoring. Connected a Next.js frontend to the Python agent through LiveKit over WebRTC audio.",
+      "highlight": "Real-time WebRTC audio with Murf Falcon TTS & LiveKit | 2026",
+      "link": "https://vmurf-voice-agents-livekit-starter.vercel.app",
+      "github": "https://github.com/ABHAY-AVA2005/Swastya-Sevika",
+      "image": null,
+      "featured": true
+    },
+    {
+      "title": "Multi-Domain AI Support Triage Agent",
+      "type": "AI Support Triage System",
+      "domain": "AI Backend, Ticketing, Customer Support",
+      "tech": [
+        "Python",
+        "Gemini API",
+        "FAISS",
+        "RAG",
+        "Chain of Thought"
+      ],
+      "description": "Built a RAG pipeline that classifies support tickets and answers them from domain-specific documents; indexed 18K+ embeddings in FAISS and used Gemini API with Chain of Thought prompting to route each ticket.",
+      "highlight": "18K+ FAISS embeddings | HackerRank Orchestrate | May 2026",
+      "link": "https://github.com/ABHAY-AVA2005/Multi-Domain-AI-Support-Triage-Agent---HackerRank-Orchestrate-Challenge",
+      "github": "https://github.com/ABHAY-AVA2005/Multi-Domain-AI-Support-Triage-Agent---HackerRank-Orchestrate-Challenge",
+      "image": "/static/media/TriageAgent.10cdc2eff8bd9398e9bf.png",
+      "featured": true
+    },
+    {
+      "title": "Fluxora",
+      "type": "AI Spend Audit Platform",
+      "domain": "AI Full Stack, NativeAI, Fintech",
+      "tech": [
+        "Next.js 15",
+        "TypeScript",
+        "Tailwind CSS",
+        "Framer Motion",
+        "Prisma",
+        "Supabase",
+        "Zod",
+        "Google Gemini"
+      ],
+      "description": "AI-powered SaaS spend auditing platform that detects overlapping subscriptions, pricing inefficiencies, and optimization opportunities across enterprise AI stacks.",
+      "highlight": "Engineered deterministic audit logic capable of identifying 15–40% redundant AI/SaaS spend",
+      "link": "https://fluxora-credex-ai-spend-audit-tool.vercel.app/",
+      "github": "https://github.com/ABHAY-AVA2005/CREDEX-AI-SPEND-AUDIT-",
+      "image": "/static/media/Fluxora Home Page.51a8b2e2159b492caa61.png",
+      "featured": true
+    },
+    {
+      "title": "AlgoVerse",
+      "type": "Algorithm Visualizer",
+      "domain": "Frontend, EdTech, Data Structures, Visualization",
+      "tech": [
+        "React",
+        "TypeScript",
+        "Framer Motion"
+      ],
+      "description": "An interactive platform to visualize complex DSA algorithms in real-time.",
+      "highlight": "Qualified for State Level Hackathon by OPEN AI",
+      "link": "https://ava-algo-verse-dsa-visualizing-tool.vercel.app/",
+      "github": "https://github.com/ABHAY-AVA2005/AVA-AlgoVerse-DSA-VisualizingTool",
+      "image": "/static/media/Algoverse.e51695be398eaec56214.png",
+      "featured": true
+    },
+    {
+      "title": "SafeHer",
+      "type": "Safety PWA",
+      "domain": "Frontend, Personal Safety, Utility, PWA",
+      "tech": [
+        "React",
+        "PWA",
+        "Service Workers"
+      ],
+      "description": "Offline-first application featuring Shake-to-SOS functionality and geolocation tracking—soft as a breath, strong as a shield.",
+      "link": "https://abhay-ava2005.github.io/SafeHer-EAS/",
+      "github": "https://github.com/ABHAY-AVA2005/SafeHer-EAS",
+      "image": "data:image/png;base64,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",
+      "featured": true
+    },
+    {
+      "title": "Multi-Domain AI Support Triage Agent",
+      "type": "AI Support Triage System",
+      "domain": "AI Backend, Ticketing, Customer Support",
+      "tech": [
+        "Python",
+        "Gemini API",
+        "FAISS",
+        "Sentence-Transformers",
+        "RAG"
+      ],
+      "description": "AI-powered terminal-based support triage system using RAG + Gemini that classifies, retrieves, and safely responds or escalates support tickets across multiple domains.",
+      "highlight": "Built for HackerRank Orchestrate Challenge | May 2026",
+      "link": "https://github.com/ABHAY-AVA2005/Multi-Domain-AI-Support-Triage-Agent---HackerRank-Orchestrate-Challenge",
+      "github": "https://github.com/ABHAY-AVA2005/Multi-Domain-AI-Support-Triage-Agent---HackerRank-Orchestrate-Challenge",
+      "image": "/static/media/TriageAgent.10cdc2eff8bd9398e9bf.png",
+      "featured": true
+    },
+    {
+      "title": "BurnOut",
+      "type": "Elite HIIT & Gym Tracker (PWA)",
+      "domain": "Frontend, Health & Fitness, Tracker, PWA",
+      "tech": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Vite PWA",
+        "Web Audio API"
+      ],
+      "description": "Elite HIIT, cardio, and lower-body workout tracker with AI-powered custom plans. Fully offline-capable Progressive Web App featuring an integrated Zen Mode audio engine.",
+      "highlight": "Fully offline capable with integrated synthetic audio",
+      "link": "https://burnout-app-v1.vercel.app/",
+      "github": "https://github.com/ABHAY-AVA2005/BurnOut-App",
+      "image": "/static/media/BurnOut.42207339db4061cf7f48.png",
+      "featured": true
+    },
+    {
+      "title": "AlgoSync",
+      "type": "Google Chrome Extension",
+      "domain": "Frontend / API, Developer Tools, Browser Extension, Automation",
+      "tech": [
+        "JavaScript",
+        "Chrome Extension API",
+        "GitHub API"
+      ],
+      "description": "Browser extension that automatically syncs accepted solutions from LeetCode, GeeksForGeeks, and HackerRank directly to your connected GitHub repository.",
+      "highlight": "Currently Local / Under Development",
+      "link": "https://github.com/ABHAY-AVA2005/AlgoSync",
+      "github": "https://github.com/ABHAY-AVA2005/AlgoSync",
+      "image": "/static/media/AlgoSync.007fe0b6d543f470a991.png",
+      "featured": true
+    }
+  ],
+  "skills": {
+    "languages": [
+      "Python",
+      "C",
+      "JavaScript",
+      "TypeScript"
+    ],
+    "frontend": [
+      "React.js",
+      "Next.js",
+      "Redux Toolkit",
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS"
+    ],
+    "backend": [
+      "Node.js",
+      "Express.js",
+      "REST APIs",
+      "JWT Authentication",
+      "Socket.io",
+      "WebRTC"
+    ],
+    "ai": [
+      "Gemini API",
+      "Claude API",
+      "Hugging Face",
+      "Agentic RAG",
+      "FAISS",
+      "Prompt Engineering"
+    ],
+    "databases": [
+      "MySQL",
+      "MongoDB",
+      "Supabase",
+      "Redis"
+    ],
+    "tools": [
+      "Git",
+      "GitHub",
+      "GitHub Actions (CI/CD)",
+      "Docker",
+      "Cloudinary",
+      "Azure"
+    ]
+  },
+  "certifications": [
+    {
+      "name": "Azure Essentials Certificate",
+      "issuer": "Microsoft & LinkedIn (Nov 2026)",
+      "url": "https://www.linkedin.com/in/abhay-varshit-aripirala/"
+    },
+    {
+      "name": "Building with the Claude API",
+      "issuer": "Anthropic (Aug 2026)",
+      "url": "https://github.com/ABHAY-AVA2005/Anthropic-Building-with-the-Claude-API"
+    },
+    {
+      "name": "Software Engineer Intern",
+      "issuer": "HackerRank (May 2026)",
+      "url": "https://www.hackerrank.com/"
+    },
+    {
+      "name": "AI Skills Passport",
+      "issuer": "Microsoft & EY (Dec 2025)",
+      "url": "https://www.linkedin.com/in/abhay-varshit-aripirala/"
+    },
+    {
+      "name": "JavaScript Essentials 1",
+      "issuer": "Cisco (Dec 2025)",
+      "url": "https://www.credly.com"
+    },
+    {
+      "name": "Foundations of Coding Back-End",
+      "issuer": "Microsoft & Coursera (Feb 2025)",
+      "url": "https://www.coursera.org/account/accomplishments/verify/NRP2MR0RIVHZ"
+    }
+  ]
+}
