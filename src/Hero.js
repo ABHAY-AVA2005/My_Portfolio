@@ -42,7 +42,7 @@ const Hero = ({ isLoading }) => {
         initial={{ opacity: 0, scale: 0.8 }}
         animate={!isLoading ? { opacity: 1, scale: 1 } : {}}
         transition={{ delay: 1, duration: 0.8 }}
-        className="w-1/6 max-w-48 mx-auto mb-4 rounded-lg shadow-lg"
+        className="w-44 md:w-64 mx-auto mb-6 rounded-xl shadow-xl object-cover"
       />
 
       <motion.div
