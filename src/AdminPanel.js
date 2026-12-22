@@ -17,6 +17,7 @@ const TABS = [
 export default function AdminPanel() {
   const { data, updateData, resetData, isAdminOpen, setIsAdminOpen } = usePortfolio();
   const [unlocked, setUnlocked] = useState(() => sessionStorage.getItem('portfolio_admin_unlocked') === '1');
+  const [emailInput, setEmailInput] = useState('');
   const [pinInput, setPinInput] = useState('');
   const [authError, setAuthError] = useState('');
   const [activeTab, setActiveTab] = useState('profile');
