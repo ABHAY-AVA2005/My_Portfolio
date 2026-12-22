@@ -1,20 +1,31 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { Github, Linkedin, Mail, Globe } from 'lucide-react';
 import { DATA } from './data';
 
 const STORAGE_KEY = 'portfolio_admin_data_v1';
 
 const PortfolioContext = createContext(null);
 
+const getContactIcon = (label = '') => {
+  const l = label.toLowerCase();
+  if (l.includes('github')) return <Github size={18} />;
+  if (l.includes('linkedin')) return <Linkedin size={18} />;
+  if (l.includes('mail') || l.includes('email')) return <Mail size={18} />;
+  return <Globe size={18} />;
+};
+
 const mergeWithDefaults = (saved) => {
   if (!saved) return DATA;
   return {
     ...DATA,
     ...saved,
-    // Preserve React icon elements on contacts while allowing URL/label edits
-    contacts: DATA.contacts.map((c, idx) => ({
-      ...c,
-      ...(saved.contacts && saved.contacts[idx] ? { url: saved.contacts[idx].url, label: saved.contacts[idx].label } : {}),
-    })),
+    contacts: Array.isArray(saved.contacts)
+      ? saved.contacts.map((c) => ({
+          label: c.label || 'Link',
+          url: c.url || '',
+          icon: getContactIcon(c.label),
+        }))
+      : DATA.contacts,
     skills: {
       ...DATA.skills,
       ...(saved.skills || {}),

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Settings, X, Plus, Trash2, Download, RotateCcw, Lock, Upload } from 'lucide-react';
+import { Settings, X, Plus, Trash2, Download, RotateCcw, Lock, Upload, Globe } from 'lucide-react';
 import { usePortfolio } from './PortfolioContext';
 
 const ALLOWED_EMAIL = 'abhayvarshit2005@gmail.com';
@@ -275,6 +275,62 @@ export default function AdminPanel() {
                           value={data.resumeUrl}
                           onChange={(e) => updateData((d) => ({ ...d, resumeUrl: e.target.value }))}
                         />
+                      </div>
+
+                      <div className="pt-2 border-t border-zinc-200 dark:border-neutral-800 space-y-3">
+                        <div className="flex items-center justify-between">
+                          <label className={labelCls}>Social & Contact Links (GitHub, LinkedIn, Email, etc.)</label>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              updateData((d) => ({
+                                ...d,
+                                contacts: [...(d.contacts || []), { label: 'New Link', url: 'https://', icon: <Globe size={18} /> }],
+                              }))
+                            }
+                            className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#FF4D00] text-white text-xs font-semibold"
+                          >
+                            <Plus size={14} /> Add Link
+                          </button>
+                        </div>
+                        {(data.contacts || []).map((contact, idx) => (
+                          <div key={idx} className="grid grid-cols-1 md:grid-cols-5 gap-2 items-center">
+                            <input
+                              className={`${inputCls} md:col-span-2`}
+                              placeholder="Label (e.g. GitHub, LinkedIn, Email)"
+                              value={contact.label}
+                              onChange={(e) =>
+                                updateData((d) => ({
+                                  ...d,
+                                  contacts: d.contacts.map((c, i) => (i === idx ? { ...c, label: e.target.value } : c)),
+                                }))
+                              }
+                            />
+                            <input
+                              className={`${inputCls} md:col-span-2`}
+                              placeholder="URL (https://... or mailto:...)"
+                              value={contact.url}
+                              onChange={(e) =>
+                                updateData((d) => ({
+                                  ...d,
+                                  contacts: d.contacts.map((c, i) => (i === idx ? { ...c, url: e.target.value } : c)),
+                                }))
+                              }
+                            />
+                            <button
+                              type="button"
+                              onClick={() =>
+                                updateData((d) => ({
+                                  ...d,
+                                  contacts: d.contacts.filter((_, i) => i !== idx),
+                                }))
+                              }
+                              className="text-red-500 p-2 justify-self-end"
+                            >
+                              <Trash2 size={15} />
+                            </button>
+                          </div>
+                        ))}
                       </div>
                     </div>
                   )}
