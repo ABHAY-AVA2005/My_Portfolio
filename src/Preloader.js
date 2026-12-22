@@ -5,7 +5,7 @@ const Preloader = ({ onComplete }) => {
   useEffect(() => {
     const timer = setTimeout(() => {
       onComplete();
-    }, 350);
+    }, 600);
     return () => clearTimeout(timer);
   }, [onComplete]);
 
@@ -13,7 +13,7 @@ const Preloader = ({ onComplete }) => {
     <motion.div 
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.15, ease: "easeInOut" }}
+      transition={{ duration: 0.2, ease: "easeInOut" }}
       className="fixed inset-0 z-[100] bg-[#0A0A0A] flex flex-col items-center justify-center overflow-hidden"
     >
       {[...Array(30)].map((_, i) => (

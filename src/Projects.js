@@ -15,7 +15,7 @@ const ProjectCard = ({ project }) => (
     >
       <div className="relative h-48 overflow-hidden bg-zinc-100 dark:bg-neutral-900">
         {project.image ? (
-          <img src={project.image} alt={project.title} className="object-cover w-full h-full grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110 opacity-60 group-hover:opacity-100" />
+          <img src={project.image} alt={project.title} loading="lazy" className="object-cover w-full h-full grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110 opacity-60 group-hover:opacity-100" />
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-zinc-200 to-zinc-300 dark:from-neutral-800 dark:to-neutral-950">
             <span className="text-2xl font-bold tracking-tight text-zinc-500 dark:text-neutral-500 select-none px-4 text-center">
